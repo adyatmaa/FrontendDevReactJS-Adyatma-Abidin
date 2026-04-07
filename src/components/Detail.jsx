@@ -6,6 +6,7 @@ import { Skeleton } from "./ui/skeleton";
 import { Navbar } from "./layout/Navbar";
 import { Rates } from "./Rates";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
+import { StarRates } from "./StarRates";
 
 export const Detail = () => {
   const { id } = useParams();
@@ -52,22 +53,29 @@ export const Detail = () => {
             alt=""
           />
         </section>
-        <section className="flex flex-col md:flex-row md:items-start md:justify-between">
+
+        {/* Desc */}
+        <section className="flex flex-col md:flex-row md:items-start md:justify-between gap-y-4">
           <div className="">
             <h1 className="font-medium text-3xl text-gray-600 mb-1">
               {record.name}
             </h1>
-            <h1 className="mb-4">{record.rating}</h1>
-            <p className="text-gray-600 text-base">{record.description}</p>
+            <div className="flex items-center gap-2">
+              <span className="text-sm text-gray-600">{record.rating}</span>
+              <StarRates rating={record.rating} />
+            </div>
+            <p className="mt-4 text-gray-600 text-base">{record.description}</p>
           </div>
           <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.100000000000!2d106.8300000!3d-6.2100000!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f3e4f1f1f1f1%3A0x5f5f5f5f5f5f5f5f!2sThe%20Steakhouse!5e0!3m2!1sid!2sid!4v1712500000004!5m2!1sid!2sid"
+            src={record.map}
             width={250}
             height={250}
             frameborder="0"
             className="rounded-md"
-          ></iframe>
+          />
         </section>
+
+        {/* Reviews */}
         <section className="space-y-4">
           <h2 className="text-xl text-gray-600">Reviews</h2>
           {record.reviews.map((rev) => (
@@ -78,10 +86,12 @@ export const Detail = () => {
                     <AvatarImage src={rev.rev_img} />
                     <AvatarFallback>{rev.rev_name}</AvatarFallback>
                   </Avatar>
-                  <h1 className="text-base font-medium text-gray-600">
-                    {rev.rev_name}
-                  </h1>
-                  <h1>{rev.rev_rating}</h1>
+                  <div>
+                    <h1 className="text-base font-medium text-gray-600">
+                      {rev.rev_name}
+                    </h1>
+                    <StarRates rating={rev.rev_rating} />
+                  </div>
                 </div>
                 <div>
                   <p>{rev.rev_text}</p>

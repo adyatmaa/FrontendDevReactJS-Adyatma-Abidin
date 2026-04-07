@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { getRecord } from "@/lib/api";
 import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
+import { ChevronRight } from "lucide-react";
+import { StarRates } from "./StarRates";
 
 export const CardLists = ({ record }) => {
   const renderBadge = (status) => {
@@ -18,7 +20,7 @@ export const CardLists = ({ record }) => {
       {record.map((item, i) => (
         <Card key={i}>
           <CardContent>
-            <div className="space-y-4">
+            <div className="space-y-2">
               <img
                 src={item.img}
                 alt="Image"
@@ -28,7 +30,10 @@ export const CardLists = ({ record }) => {
                 {item.name}
               </h1>
               {/* Rating */}
-              <div></div>
+              <div className="flex items-center gap-2">
+                <span className="text-sm text-gray-600">{item.rating}</span>
+                <StarRates rating={item.rating} />
+              </div>
               {/* Price Rating and Status */}
               <div className="flex items-center justify-between">
                 <div className="flex gap-2 items-center">
@@ -40,9 +45,12 @@ export const CardLists = ({ record }) => {
               </div>
             </div>
           </CardContent>
-          <CardFooter>
+          <CardFooter className="justify-end">
             <Link to={item.id}>
-              <Button className="cursor-pointer">Learn More</Button>
+              <Button className="cursor-pointer flex items-center gap-2">
+                Learn More
+                <ChevronRight />
+              </Button>
             </Link>
           </CardFooter>
         </Card>

@@ -29,16 +29,17 @@ export const Dashboard = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [rangeFilter, setRangeFilter] = useState("all");
-  const [catFilter, setCatFilter] = useState("all");
+  const [catFilter, setCatFilter] = useState("list");
 
   useEffect(() => {
     const fetchData = async () => {
-      setRecord(await getRecord());
+      setRecord(await getRecord(catFilter));
     };
 
     fetchData();
     setIsLoading(false);
-  }, []);
+    console.log("re render");
+  }, [catFilter]);
 
   const displayRecord = record.filter((item) => {
     const matchIsOpen = isOpen ? item.is_open === true : true;
@@ -53,7 +54,7 @@ export const Dashboard = () => {
   };
 
   return (
-    <section className="px-14 py-18 w-full">
+    <section className="px-4 md:px-14 py-6 md:py-18 w-full">
       <div className="space-y-6">
         <Navbar />
         <h2 className="text-gray-600 font-medium text-sm">
@@ -62,11 +63,11 @@ export const Dashboard = () => {
           consequatur sit rerum corrupti vero repellat, animi officia!
           Cupiditate vel voluptatum quas!
         </h2>
-        <div className="flex flex-wrap items-center justify-between border-y p-4">
+        <div className="flex flex-wrap items-start md:items-center justify-between border-y p-4">
           <div className="flex gap-12 items-start md:items-center">
             <h1>Filter By:</h1>
 
-            <div className="grid sm:grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="grid sm:grid-cols-1 md:grid-cols-3 gap-x-4 gap-y-3">
               {/* Check Open */}
               <div className="flex gap-2 items-center">
                 <Checkbox
@@ -104,23 +105,21 @@ export const Dashboard = () => {
                   </SelectTrigger>
                   <SelectContent>
                     <SelectGroup>
-                      <SelectItem value="all">All Category</SelectItem>
-                      <SelectItem value="Aku">Aku</SelectItem>
-                      <SelectItem value="Aku 2">Aku 2</SelectItem>
-                      <SelectItem value="Aku 3">Aku 3</SelectItem>
+                      <SelectLabel>Category</SelectLabel>
+                      <SelectItem value="list">All Category</SelectItem>
+                      <SelectItem value="asian">Asian Dish</SelectItem>
                     </SelectGroup>
                   </SelectContent>
                 </Select>
               </div>
             </div>
           </div>
-
           {/* Clear Filter */}
           <Button
             onClick={() => {
               setIsOpen(false);
               setRangeFilter("all");
-              setCatFilter("all");
+              setCatFilter("list");
             }}
           >
             Clear all

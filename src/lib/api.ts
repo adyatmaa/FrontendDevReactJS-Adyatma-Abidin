@@ -1,6 +1,6 @@
-export async function getRecord() {
+export async function getRecord(params: string) {
   const res = await fetch(
-    `https://69d4c32ed396bd74235d8dbd.mockapi.io/api/restaurant/list`,
+    `https://69d4c32ed396bd74235d8dbd.mockapi.io/api/restaurant/${params}`,
   );
   const data = await res.json();
 
@@ -13,8 +13,5 @@ export async function getRecordDetail(id: string) {
   );
 
   const data = await res.json();
-//   console.log(data);
-  
-
   return data;
 }
