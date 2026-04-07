@@ -30,10 +30,14 @@ export const Dashboard = () => {
     };
 
     fetchData();
-  }, [record]);
+  }, []);
 
-  const handleIsOpen = () => {
-    setIsOpen(true);
+  const displayRecord = isOpen
+    ? record.filter((item) => item.is_open === true)
+    : record;
+
+  const handleToggleFilter = () => {
+    setIsOpen(!isOpen);
   };
 
   return (
@@ -53,7 +57,7 @@ export const Dashboard = () => {
             <div className="grid sm:grid-cols-1 md:grid-cols-3 gap-4">
               {/* Check Open */}
               <div className="flex gap-2 items-center">
-                <Checkbox id="open" />
+                <Checkbox id="open" onClick={handleToggleFilter} />
                 <Label>Open now</Label>
               </div>
 
@@ -103,7 +107,7 @@ export const Dashboard = () => {
           <h1 className="text-xl font-medium text-gray-600">All Restaurants</h1>
 
           {/* Card Lists */}
-          <CardLists record={record} />
+          <CardLists record={displayRecord} />
         </div>
       </div>
     </section>
