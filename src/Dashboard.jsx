@@ -34,11 +34,10 @@ export const Dashboard = () => {
   useEffect(() => {
     const fetchData = async () => {
       setRecord(await getRecord(catFilter));
+      setIsLoading(false);
     };
 
     fetchData();
-    setIsLoading(false);
-    console.log("re render");
   }, [catFilter]);
 
   const displayRecord = record.filter((item) => {
@@ -48,10 +47,6 @@ export const Dashboard = () => {
 
     return matchIsOpen && matchRange;
   });
-
-  const handleToggleFilter = () => {
-    setIsOpen(!isOpen);
-  };
 
   return (
     <section className="px-4 md:px-14 py-6 md:py-18 w-full">
@@ -63,57 +58,56 @@ export const Dashboard = () => {
           consequatur sit rerum corrupti vero repellat, animi officia!
           Cupiditate vel voluptatum quas!
         </h2>
+
+        {/* Sorting Section */}
         <div className="flex flex-wrap items-start md:items-center justify-between border-y p-4">
           <div className="flex gap-12 items-start md:items-center">
-            <h1>Filter By:</h1>
+            <h1 className="font-medium text-sm">Filter By:</h1>
 
             <div className="grid sm:grid-cols-1 md:grid-cols-3 gap-x-4 gap-y-3">
-              {/* Check Open */}
+              {/* isOpen Filter */}
               <div className="flex gap-2 items-center">
                 <Checkbox
                   id="open"
-                  onClick={handleToggleFilter}
+                  onClick={() => {setIsOpen(!isOpen)}}
                   checked={isOpen}
                 />
                 <Label>Open now</Label>
               </div>
 
               {/* Price Filter */}
-              <div>
-                <Select value={rangeFilter} onValueChange={setRangeFilter}>
-                  <SelectTrigger className="w-32">
-                    <SelectValue placeholder="Price" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectGroup>
-                      <SelectLabel>Price Range</SelectLabel>
-                      <SelectItem value="all">All Price</SelectItem>
-                      <SelectItem value="$">$</SelectItem>
-                      <SelectItem value="$$">$$</SelectItem>
-                      <SelectItem value="$$$">$$$</SelectItem>
-                      <SelectItem value="$$$$">$$$$</SelectItem>
-                    </SelectGroup>
-                  </SelectContent>
-                </Select>
-              </div>
+              <Select value={rangeFilter} onValueChange={setRangeFilter}>
+                <SelectTrigger className="w-32">
+                  <SelectValue placeholder="Price" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectGroup>
+                    <SelectLabel>Price Range</SelectLabel>
+                    <SelectItem value="all">All Price</SelectItem>
+                    <SelectItem value="$">$</SelectItem>
+                    <SelectItem value="$$">$$</SelectItem>
+                    <SelectItem value="$$$">$$$</SelectItem>
+                    <SelectItem value="$$$$">$$$$</SelectItem>
+                  </SelectGroup>
+                </SelectContent>
+              </Select>
 
               {/* Cat Filter */}
-              <div>
-                <Select value={catFilter} onValueChange={setCatFilter}>
-                  <SelectTrigger className="w-32">
-                    <SelectValue placeholder="Category" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectGroup>
-                      <SelectLabel>Category</SelectLabel>
-                      <SelectItem value="list">All Category</SelectItem>
-                      <SelectItem value="asian">Asian Dish</SelectItem>
-                    </SelectGroup>
-                  </SelectContent>
-                </Select>
-              </div>
+              <Select value={catFilter} onValueChange={setCatFilter}>
+                <SelectTrigger className="w-32">
+                  <SelectValue placeholder="Category" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectGroup>
+                    <SelectLabel>Category</SelectLabel>
+                    <SelectItem value="list">All Category</SelectItem>
+                    <SelectItem value="asian">Asian Dish</SelectItem>
+                  </SelectGroup>
+                </SelectContent>
+              </Select>
             </div>
           </div>
+
           {/* Clear Filter */}
           <Button
             onClick={() => {
@@ -132,10 +126,18 @@ export const Dashboard = () => {
 
           {/* Card Lists */}
           {isLoading ? (
-            <div className="justify-center">
-              <Skeleton className="h-4 w-2/3" />
-              <Skeleton className="h-4 w-1/2" />
-              <Skeleton className="aspect-video w-full" />
+            <div className="grid sm:grid-cols-1 md:grid-cols-4 gap-4">
+              {[1, 2, 3, 4].map((i) => (
+                <Card key={i}>
+                  <CardContent>
+                    <div className="space-y-2">
+                      <Skeleton className="w-full h-42" />
+                      <Skeleton className="w-32 h-4" />
+                      <Skeleton className="w-48 h-4" />
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
             </div>
           ) : (
             <CardLists record={displayRecord} />

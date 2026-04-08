@@ -4,7 +4,6 @@ import { useParams } from "react-router-dom";
 import { Card, CardContent, CardHeader } from "./ui/card";
 import { Skeleton } from "./ui/skeleton";
 import { Navbar } from "./layout/Navbar";
-import { Rates } from "./Rates";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { StarRates } from "./StarRates";
 
@@ -90,7 +89,12 @@ export const Detail = () => {
                     <h1 className="text-base font-medium text-gray-600">
                       {rev.rev_name}
                     </h1>
-                    <StarRates rating={rev.rev_rating} />
+                    <div className="flex items-center gap-2">
+                      <span className="text-sm text-gray-600">
+                        {rev.rev_rating}
+                      </span>
+                      <StarRates rating={rev.rev_rating} />
+                    </div>
                   </div>
                 </div>
                 <div>
