@@ -3,6 +3,8 @@
 - React version: v19.2.4
 - Node version: v24.14.1
 
+Preview the web [here](https://sekawan-fe.netlify.app/)
+
 ## How to run this code
 
 Firstly, clone this repo and run
