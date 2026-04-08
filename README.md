@@ -16,10 +16,10 @@ npm run dev
 ```
 
 ## Package used
-- [tailwindcss]: (https://tailwindcss.com/)
-- [react-router-dom]: (https://www.npmjs.com/package/react-router-dom)
-- [lucide-react]: (https://lucide.dev/)
-- [shadcn]: https://ui.shadcn.com/
+- [tailwindcss] (https://tailwindcss.com/)
+- [react-router-dom] (https://www.npmjs.com/package/react-router-dom)
+- [lucide-react] (https://lucide.dev/)
+- [shadcn] (https://ui.shadcn.com/)
 
 <!-- This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
