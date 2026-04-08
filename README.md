@@ -1,6 +1,21 @@
 # React + TypeScript + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+- React version: v19.2.4
+- Node version: v24.14.1
+
+## How to run this code
+
+Firstly, clone this repo and run
+```bash
+npm install
+```
+
+After installation completed, run using 
+```bash
+npm run dev
+```
+
+<!-- This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:
 
@@ -70,4 +85,4 @@ export default defineConfig([
     },
   },
 ])
-```
+``` -->
